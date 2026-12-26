@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, GitHub!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 38%, #202950, #0c1022 65%);
+      color: #f6f7ff;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    main { padding: 2rem 0; }
+    svg { width: min(86vw, 380px); display: block; margin: auto; }
+    #hand { transform-origin: 78px 35px; animation: wave 2.8s infinite; }
+    @keyframes wave {
+      10%, 30% { transform: rotate(20deg); }
+      20%, 40% { transform: rotate(-12deg); }
+      50%, 100% { transform: rotate(0); }
+    }
+    h1 {
+      font: bold clamp(1.8rem, 9vw, 4.8rem) Consolas, monospace;
+      margin: 22px 0 32px;
+      letter-spacing: -.06em;
+    }
+    span { color: #70f5cd; }
+    button {
+      background: #70f5cd;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 26px;
+      box-shadow: 0 4px #299e85;
+      color: #0c1924;
+      font: 600 1rem system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #a2ffe2; }
+    button:active { transform: translateY(3px); box-shadow: 0 1px #299e85; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 6px; }
+    @media (prefers-reduced-motion: reduce) { #hand { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 用像素画绘制一个挥手的小机器人。 -->
+    <svg viewBox="0 0 110 64" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#aaa0ff" d="M13 14h2v3h3v2h-3v3h-2v-3h-3v-2h3zM97 42h2v3h3v2h-3v3h-2v-3h-3v-2h3zM24 45h2v2h-2zM78 7h2v2h-2z"/>
+      <path fill="#fff3a7" d="M90 12h2v2h-2zM24 6h2v2h-2zM5 36h2v2H5zM85 54h2v2h-2z"/>
+      <path fill="#0c1022" d="M34 60h42v2H34z"/>
+      <path fill="#8994c9" d="M54 6h2v9h-2zM41 38h28v6H41zM33 42h6v10h-6zM71 39h7v5h-7zM41 54h9v5h-9zM60 54h9v5h-9z"/>
+      <path fill="#70f5cd" d="M52 3h6v6h-6zM30 23h50v10H30zM31 49h8v6h-8z"/>
+      <path fill="#e7ebff" d="M38 13h34v3h4v21h-4v3H38v-3h-4V16h4zM40 43h30v12H40z"/>
+      <path fill="#b0bde6" d="M38 37h34v3H38zM40 52h30v3H40z"/>
+      <rect x="39" y="18" width="32" height="16" rx="3" fill="#121831"/>
+      <path fill="#70f5cd" d="M45 22h4v6h-4zM61 22h4v6h-4zM52 28h6v2h-6z"/>
+      <path fill="#6753bf" d="M51 46h8v3h-8z"/>
+      <g id="hand">
+        <path fill="#8994c9" d="M77 33h5v11h-5z"/>
+        <path fill="#70f5cd" d="M78 29h3v-6h3v6h2v-6h3v10h-3v3h-8z"/>
+      </g>
+    </svg>
+    <h1 aria-live="polite"><span id="greeting" lang="en">Hello, </span>GitHub!</h1>
+    <button type="button">用中文打招呼</button>
+  </main>
+  <script>
+    const greeting = document.querySelector('#greeting');
+    const button = document.querySelector('button');
+    button.addEventListener('click', () => {
+      const useChinese = greeting.lang === 'en';
+      greeting.lang = useChinese ? 'zh-CN' : 'en';
+      greeting.textContent = useChinese ? '你好，' : 'Hello, ';
+      button.textContent = useChinese ? '用英文打招呼' : '用中文打招呼';
+    });
+  </script>
+</body>
+</html>
